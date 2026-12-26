@@ -1,0 +1,15 @@
+Table assumed: Retail_Sales_Cleaned
+Create each using Modeling > New measure.
+
+Total Sales = SUM('Retail_Sales_Cleaned'[Total Sales])
+Total Profit = SUM('Retail_Sales_Cleaned'[Total Profit])
+Total Quantity Sold = SUM('Retail_Sales_Cleaned'[Quantity])
+Total Transactions = DISTINCTCOUNT('Retail_Sales_Cleaned'[Invoice ID])
+Average Transaction Sales = DIVIDE([Total Sales], [Total Transactions], 0)
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+
+Notes:
+- Total Profit uses Gross income as the dataset's available profit measure.
+- There is no individual Product Name field; use Product line.
+- There is no Region field; use City or Branch.
+- Date coverage: 1 January 2019 to 30 March 2019.
